@@ -1,0 +1,20 @@
+CHK k=2 n=3 rows=1117 bad=0  A_n*n!^k mod P=0
+CHK k=2 n=5 rows=1117 bad=0  A_n*n!^k mod P=120
+CHK k=2 n=7 rows=1720 bad=0  A_n*n!^k mod P=1830224
+CHK k=3 n=2 rows=2206 bad=0  A_n*n!^k mod P=1
+CHK k=3 n=3 rows=2206 bad=0  A_n*n!^k mod P=20619
+CHK k=3 n=6 rows=2206 bad=0  A_n*n!^k mod P=807005
+CHK k=4 n=4 rows=4049 bad=0  A_n*n!^k mod P=339919
+CHK k=4 n=5 rows=4049 bad=0  A_n*n!^k mod P=1781672
+k2 DR10 cols 1196 rows 3526
+k=2 DR=10 cols=1196 nonpivot by degree: 1 4 4 0 0 0 0 0 0 0 0  | first gap at degree 3, sum below = 9
+   cyclic rank from A_n: 9  => order <= 9 (whole lattice)
+k3 DR11 cols 2631 rows 4440
+k=3 DR=11 cols=2631 nonpivot by degree: 1 4 10 14 10 2 0 0 0 0 0 0  | first gap at degree 6, sum below = 41
+   cyclic rank from A_n: 41  => order <= 41 (whole lattice)
+k4 DR12 cols 5088 rows 5553
+k=4 DR=12 cols=5088 nonpivot by degree: 1 4 10 20 29 30 22 9 2 0 0 0 0  | first gap at degree 9, sum below = 127
+   cyclic rank from A_n: 127  => order <= 127 (whole lattice)
+k5 DR15 cols 11796 rows 11802
+k=5 DR=15 cols=11796 nonpivot by degree: 1 4 10 20 35 50 57 55 42 23 10 2 0 0 0 0  | first gap at degree 12, sum below = 309
+   cyclic rank from A_n: 309  => order <= 309 (whole lattice)

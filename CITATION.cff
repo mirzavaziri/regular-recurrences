@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this archive."
+title: "regular-recurrences: code for 'How simple is the simple recurrence?'"
+authors:
+  - family-names: Mirzavaziri
+    given-names: Madjid
+    affiliation: "Ferdowsi University of Mashhad"
+  - family-names: Yaqubi
+    given-names: Daniel
+    affiliation: "University of Torbat-e Jam"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/mirzavaziri/regular-recurrences"

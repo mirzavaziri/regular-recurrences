@@ -1,0 +1,43 @@
+k=2 r=2 a mod P: 1 0 1 6 90 2040 67950
+ order 1: none, degree<=90
+ order 2: FOUND, min degree 1
+k=3 r=2 a mod P: 1 0 8 900 366336 378028800 2080756611
+ order 1: none, degree<=90
+ order 2: none, degree<=59
+ order 3: FOUND, min degree 2
+k=4 r=2 a mod P: 1 0 52 88992 988661376 2097275475 1187887791
+ order 1: none, degree<=90
+ order 2: none, degree<=59
+ order 3: none, degree<=44
+ order 4: FOUND, min degree 3
+k=5 r=2 a mod P: 1 0 320 8162208 1581384851 1437002993 1252914826
+ order 1: none, degree<=140
+ order 2: none, degree<=93
+ order 3: none, degree<=69
+ order 4: none, degree<=55
+ order 5: FOUND, min degree 4
+k=2 r=3 a mod P: 1 0 0 1 24 2040 297200
+ order 1: none, degree<=190
+ order 2: none, degree<=126
+ order 3: none, degree<=94
+ order 4: FOUND, min degree 3
+k=3 r=3 a mod P: 1 0 4 7392 70604352 955571932 1323233507
+ order 1: none, degree<=440
+ order 2: none, degree<=293
+ order 3: none, degree<=219
+ order 4: none, degree<=175
+ order 5: none, degree<=145
+ order 6: none, degree<=124
+ order 7: none, degree<=108
+ order 8: none, degree<=96
+ order 9: FOUND, min degree 11
+k=2 r=4 a mod P: 1 0 0 0 1 120 67950
+ order 1: none, degree<=340
+ order 2: none, degree<=226
+ order 3: none, degree<=169
+ order 4: none, degree<=135
+ order 5: none, degree<=112
+ order 6: none, degree<=95
+ order 7: none, degree<=83
+ order 8: none, degree<=74
+ order 9: FOUND, min degree 12

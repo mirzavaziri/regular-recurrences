@@ -1,0 +1,6 @@
+k=4 r=3 a mod P: 1 0 152 19079280 1054216175 1497278450 1966635092
+ order 12: none, degree<=89
+ order 13: none, degree<=82
+ order 14: none, degree<=77
+ order 15: none, degree<=72
+ order 16: FOUND, min degree 31

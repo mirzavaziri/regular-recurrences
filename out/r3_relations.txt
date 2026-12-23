@@ -1,0 +1,10 @@
+relations exact ok
+k 2 dimV 4 k^2 4 rank of A_n..A_{n-k^2} 4
+k 3 dimV 9 k^2 9 rank of A_n..A_{n-k^2} 9
+k 4 dimV 16 k^2 16 rank of A_n..A_{n-k^2} 16
+k 5 dimV 25 k^2 25 rank of A_n..A_{n-k^2} 25
+k 6 dimV 36 k^2 36 rank of A_n..A_{n-k^2} 36
+
+real	0m20.274s
+user	0m20.205s
+sys	0m0.016s

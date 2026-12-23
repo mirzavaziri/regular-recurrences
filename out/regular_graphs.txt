@@ -1,0 +1,15 @@
+d 2 d-regular graph counts [(3, '1'), (4, '3'), (5, '12'), (6, '70')]
+d 3 d-regular graph counts [(4, '1'), (6, '70')]
+d 4 d-regular graph counts [(5, '1'), (6, '15'), (7, '465')]
+d 5 d-regular graph counts [(6, '1')]
+d 3 dimV, even part (2, None) formula 2
+d 4 dimV, even part (3, 2) formula (3, 2)
+d 5 dimV, even part (6, None) formula 6
+d 6 dimV, even part (10, 6) formula (10, 6)
+d 7 dimV, even part (20, None) formula 20
+d 8 dimV, even part (35, 19) formula (35, 19)
+d 9 dimV, even part (70, None) formula 70
+
+real	0m0.403s
+user	0m0.310s
+sys	0m0.031s

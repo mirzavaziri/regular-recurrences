@@ -1,0 +1,390 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+
+\title[How simple is the simple recurrence?]{How simple is the simple recurrence?\\ Regular graphs and regular multipartite hypergraphs}
+
+\author{Madjid Mirzavaziri}
+\address{Department of Pure Mathematics, Ferdowsi University of Mashhad, Mashhad, Iran}
+\email{mirzavaziri@um.ac.ir, mirzavaziri@gmail.com}
+
+\author{Daniel Yaqubi}
+\address{Department of Computer Science, University of Torbat-e Jam, Torbat-e Jam, Iran}
+\email{yaqubi@tjamcaas.ac.ir, daniel\_yaqubi@yahoo.es}
+\thanks{Corresponding author: Daniel Yaqubi}
+
+\subjclass[2020]{05A15, 05C30, 05E05, 33F10}
+\keywords{regular graphs, D-finite generating functions, P-recursive sequences, order of a recurrence, symmetric functions, binary contingency tables}
+
+\begin{document}
+
+\begin{abstract}
+Counting sequences often satisfy a long recurrence that is easy to prove and a short one that is easy to use. We ask how short the short one is. For labelled simple $d$-regular graphs we prove that the exponential generating function satisfies a linear differential equation of order at most $\binom{2m}{m}$ when $d=2m+1$, and at most $\frac12\bigl[\binom{2m-1}{m}+\binom{m-1}{\lfloor m/2\rfloor}\bigr]$ when $d=2m$. These bounds equal every order computed so far ($d\le 10$). For subsets of $[n]^k$ meeting every slice in exactly $r$ points we prove recurrences of order at most $k$ for $r=2$ and $k^2$ for $r=3$, and conjecture the order $k^3+\frac12(k-1)^2(k^2-2)$ for $r=4$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Every student of combinatorics meets the Catalan numbers twice. First comes the recurrence $C_{n+1}=\sum_{i=0}^{n}C_iC_{n-i}$, which falls out of almost any combinatorial model, because cutting an object at its first return splits it into two smaller objects of the same kind. Later comes $(n+2)C_{n+1}=2(2n+1)C_n$, which nobody would guess from the pictures but which turns the computation of $C_n$ into a one-line product. Derangements tell the same story: the recurrence $D_n=(n-1)(D_{n-1}+D_{n-2})$ has a pleasant combinatorial proof, and the equivalent $D_n=nD_{n-1}+(-1)^n$ is shorter still. In both cases the first recurrence is the one we can prove and the second is the one we want.
+
+This suggests a strategy for hard counting problems: find any recurrence that the combinatorics gives, however long, and then show that it is equivalent to a short one. Gessel's theory of P-recursive symmetric functions~\cite{Gessel1990} guarantees that the second step is possible in surprising generality. For every fixed $d$, the number of labelled $d$-regular graphs on $n$ vertices satisfies a linear recurrence with polynomial coefficients in $n$. So does the number of $n\times n$ zero-one matrices with all row and column sums equal to $r$, for every fixed $r$. The existence theorem says nothing about the size of the short recurrence, and this is where our question begins: \emph{how simple is the simple recurrence?}
+
+For regular graphs the question has been studied computationally. Chyzak, Mishna and Salvy~\cite{CMS2005} made Gessel's theorem effective. Chyzak and Mishna~\cite{CM2024} computed the differential equations for $5$-, $6$- and $7$-regular graphs, of orders $6$, $6$ and $20$. They remarked that for $4$-regular graphs the order $2$ is one less than the dimension $3$ predicted by their method and could not have been foreseen. Very recently Evnin~\cite{Evnin2026}, starting from Schwinger--Dyson equations of a zero-dimensional field theory, pushed the computation to $d=10$. He found the ranks $2,6,6,20,19,70,66$ for $d=4,\dots,10$, which are not even monotone, and gave no formula for them. Our first result explains these numbers. Write $g_d(n)$ for the number of simple labelled $d$-regular graphs on $n$ vertices and $G_d(t)=\sum_n g_d(n)t^n/n!$.
+
+\begin{theorem}\label{thm:intro-graphs}
+The series $G_d(t)$ satisfies a nonzero linear differential equation with polynomial coefficients of order at most $N(d)$, where
+\[
+N(2m+1)=\binom{2m}{m},\qquad N(2m)=\frac12\left[\binom{2m-1}{m}+\binom{m-1}{\lfloor m/2\rfloor}\right].
+\]
+\end{theorem}
+
+The values $N(3),\dots,N(10)$ are $2,2,6,6,20,19,70,66$, exactly the orders found in~\cite{CM2024,Evnin2026}. The drop from $3$ to $2$ at $d=4$ is the second binomial coefficient at work: for even $d$ the generating function only sees the even part of a natural finite-dimensional space, and the size of that part is a Gaussian binomial coefficient evaluated at $q=-1$. The proof is short. It rests on Gessel's scalar product, a weighted B\'ezout count, and one specialization trick.
+
+Our second group of results came from trying the strategy on a family of our own. Let $a_k^{(r)}(n)$ be the number of sets $S\subseteq[n]^k$ such that every slice $\{x\in[n]^k: x_i=v\}$ contains exactly $r$ points of $S$. For $k=2$ these are the zero-one matrices with all line sums $r$. In general they are the $r$-regular $k$-partite $k$-uniform hypergraphs with $n$ vertices in each part, or $k$-dimensional binary contingency tables, whose asymptotic number was recently determined by Isaev, Makai and McKay~\cite{IMM2025}. Here the dimension $k$ is a second parameter, and one may ask how the order of the short recurrence grows with it. For $r=2$ the combinatorics gives a recurrence involving all previous terms, and it collapses to one of order $k$. For $r=3$ we prove order at most $k^2$. For $r=4$ we have strong evidence that the minimal order is the polynomial $k^3+\frac12(k-1)^2(k^2-2)$, which takes the values $9,41,127,309,641$ for $k=2,\dots,6$, but we have not been able to prove it.
+
+The common thread is that the order seems to be governed by the number of critical points of the summand, counted up to the symmetries of the problem. This is in the spirit of the Loeser--Sabbah dimension formula~\cite{LS1991} and of its use in physics, where the number of master integrals of a Feynman integral family is computed as a number of critical points~\cite{LP2013,BBKP2019}. We have not tried to make this connection rigorous here. Instead we give elementary proofs where we can, and state precisely what remains conjectural.
+
+The paper is organized as follows. Section~\ref{sec:graphs} proves Theorem~\ref{thm:intro-graphs}. Section~\ref{sec:slices} gives an explicit formula for $a_k^{(r)}(n)$ for all $r$ and proves the bounds for $r=2$ and $r=3$. Section~\ref{sec:r4} describes the computations behind the conjecture for $r=4$, and Section~\ref{sec:final} collects open problems. The code for all computations is available online; see the data availability statement at the end.
+
+Throughout, ``recurrence'' means a linear recurrence with coefficients polynomial in $n$, not all zero, and its order is the difference between the largest and smallest shifts that occur. We use the same convention for linear differential equations with polynomial coefficients.
+
+\section{Regular graphs}\label{sec:graphs}
+
+We work in the ring $\Lambda$ of symmetric functions over $\Q$ in countably many variables $x_1,x_2,\dots$, with power sums $p_j$, complete homogeneous functions $h_j$ and the Hall scalar product, for which $\langle p_\lambda,p_\mu\rangle=z_\lambda\delta_{\lambda\mu}$; see~\cite{Macdonald}. With respect to this scalar product, multiplication by $p_j$ is adjoint to the operator $j\,\partial_j$, where $\partial_j=\partial/\partial p_j$. Recall that $\sum_{j\ge0}h_jz^j=\exp\bigl(\sum_{i\ge1}p_iz^i/i\bigr)$, so that $j\,\partial_j h_d=h_{d-j}$.
+
+Let $F=\prod_{a<b}(1+x_ax_b)$. The coefficient of $x_1^d\cdots x_n^d$ in $F$ is $g_d(n)$, and since the bases $\{h_\lambda\}$ and $\{m_\lambda\}$ are dual, this coefficient equals $\langle F,h_d^n\rangle$. Hence
+\[
+G_d(t)=\langle F,e^{th_d}\rangle,
+\]
+the scalar product being taken coefficientwise in $t$. This is Gessel's starting point~\cite{Gessel1990}. Taking logarithms,
+\[
+\log F=\sum_{i\ge1}\frac{(-1)^{i-1}}{2i}\bigl(p_i^2-p_{2i}\bigr),
+\qquad\text{hence}\qquad
+j\,\partial_jF=(\varepsilon_jp_j+c_j)F,
+\]
+where $\varepsilon_j=(-1)^{j-1}$, $c_j=(-1)^{j/2}$ for even $j$ and $c_j=0$ for odd $j$.
+
+Fix $d\ge1$ and let $W=\Q(t)[p_1,\dots,p_d]$. For $G\in\Q[t][p_1,\dots,p_d]$ put $L(G)=\langle F,Ge^{th_d}\rangle\in\Q[[t]]$, and extend $L$ to a $\Q(t)$-linear map $W\to\Q((t))$.
+
+\begin{lemma}\label{lem:graph-relations}
+For $1\le j\le d$ and $G\in W$ put
+\[
+R_j(G)=(p_j-c_j-\varepsilon_jt\,h_{d-j})\,G-\varepsilon_j\,j\,\partial_jG.
+\]
+Then $L(R_j(G))=0$. Moreover, the operator $D(G)=\partial_tG+h_dG$ satisfies $L(D(G))=L(G)'$ and $D(R_j(G))=R_j(D(G))$.
+\end{lemma}
+
+\begin{proof}
+By adjointness, $\langle F,p_jX\rangle=\langle j\partial_jF,X\rangle=\varepsilon_j\langle F,j\partial_jX\rangle+c_j\langle F,X\rangle$. Taking $X=Ge^{th_d}$ and using $j\partial_j(Ge^{th_d})=(j\partial_jG+t\,h_{d-j}G)e^{th_d}$ gives $L(R_j(G))=0$ for $G$ with coefficients in $\Q[t]$, and the general case follows because $R_j$ is $\Q(t)$-linear. The identity $L(D(G))=L(G)'$ is the product rule. Finally, $\partial_tR_j(G)=R_j(\partial_tG)-\varepsilon_jh_{d-j}G$ and $h_dR_j(G)=R_j(h_dG)+\varepsilon_jh_{d-j}G$, because $j\partial_j(h_dG)=h_dj\partial_jG+h_{d-j}G$. Adding the two gives $D(R_j(G))=R_j(D(G))$.
+\end{proof}
+
+Let $\mathcal{R}\subseteq W$ be the $\Q(t)$-span of all $R_j(G)$, and let $V=W/\mathcal{R}$. By the lemma, $D$ induces a $\Q$-linear map on $V$ and $L$ factors through $V$.
+
+\begin{lemma}\label{lem:order-from-dim}
+Let $V_1\subseteq V$ be a $\Q(t)$-subspace that contains the class of $1$ and is stable under $D$. If $\dim_{\Q(t)}V_1\le N$, then $G_d(t)$ satisfies a linear differential equation of order at most $N$.
+\end{lemma}
+
+\begin{proof}
+The classes of $1,D(1),\dots,D^N(1)$ lie in $V_1$, so there are $\lambda_0,\dots,\lambda_N\in\Q(t)$, not all zero, with $\sum_i\lambda_iD^i(1)\in\mathcal{R}$. Applying $L$ gives $\sum_i\lambda_iG_d^{(i)}=0$. Clearing denominators gives the equation.
+\end{proof}
+
+To bound dimensions we use a filtration argument that we shall also need in Section~\ref{sec:slices}. Let $K$ be a field and $T=K[u_1,\dots,u_s]$, graded by positive integer weights $\wt(u_i)$. For $f\in T$ write $\mathrm{top}(f)$ for its homogeneous component of highest weight.
+
+\begin{lemma}\label{lem:leading}
+Let $\mathcal{R}\subseteq T$ be a $K$-subspace. Suppose there are homogeneous $f_1,\dots,f_q\in T$ such that for every $i$ and every homogeneous $G\in T$ there is an element $\rho\in\mathcal{R}$ with $\rho-f_iG$ of weight less than $\wt(f_i)+\wt(G)$. Let $J=(f_1,\dots,f_q)$ and let $B$ be a set of homogeneous elements whose images form a basis of $T/J$. Then the images of $B$ span $T/\mathcal{R}$. In particular $\dim_KT/\mathcal{R}\le\dim_KT/J$. If moreover the elements $\rho$ can always be chosen so that all their homogeneous components have weights of the same parity, then the images of the elements of $B$ of even weight span the image of the even-weight part of $T$ in $T/\mathcal{R}$.
+\end{lemma}
+
+\begin{proof}
+We show by induction on $w$ that every homogeneous $Q$ of weight $w$ lies in $\mathrm{span}(B)+\mathcal{R}$, using only elements of $B$ of weight at most $w$ and of the same parity as $w$. Write $Q=b+\sum_if_iA_i$ with $b\in\mathrm{span}(B_w)$, where $B_w$ consists of the elements of $B$ of weight $w$, and with $A_i$ homogeneous of weight $w-\wt(f_i)$. Choose $\rho_i\in\mathcal{R}$ for $A_i$ as in the hypothesis. Then $Q-b-\sum_i\rho_i$ has weight less than $w$ and we may apply the induction hypothesis to its components. In the parity case the $\rho_i$ can be taken parity-homogeneous, so the lower components have the parity of $w$.
+\end{proof}
+
+We grade $W$ by $\wt(p_j)=j$. The leading forms of the relations are as follows. If $2j>d$, the term $p_jG$ has the largest weight in $R_j(G)$, so $f_j=p_j$. If $2j<d$, the term $-\varepsilon_jth_{d-j}G$ has the largest weight, so $f_j=-\varepsilon_jt\,h_{d-j}$. If $d=2m$ and $j=m$, both have weight $m$, so $f_m=p_m-\varepsilon_mt\,h_m$. In all cases the remaining terms $c_jG$ and $j\partial_jG$ have smaller weight.
+
+For a polynomial $Q$ in the $p_i$ and an integer $s$, write $Q|_{\le s}$ for $Q$ with $p_i$ set to $0$ for all $i>s$. Our main tool for the resulting quotient rings is the following consequence of Newton's identities.
+
+\begin{lemma}\label{lem:newton}
+Let $\overline{K}$ be an algebraically closed field of characteristic $0$, let $s,u\ge0$, and let $p_1,\dots,p_s\in\overline{K}$. If $h_{j}|_{\le s}=0$ for the $s$ consecutive values $j=u+1,\dots,u+s$, then $p_1=\dots=p_s=0$.
+\end{lemma}
+
+\begin{proof}
+Write $\bar h_j=h_j|_{\le s}$. Since $\sum_j\bar h_jz^j=\exp\bigl(\sum_{i\le s}p_iz^i/i\bigr)$, differentiation gives $j\bar h_j=\sum_{i=1}^{s}p_i\bar h_{j-i}$ for $j\ge1$. If $\bar h_j=0$ for $j=u+1,\dots,u+s$, this recursion gives $\bar h_j=0$ for all $j>u$. So $H(z)=\sum_j\bar h_jz^j$ is a polynomial with $H(0)=1$ satisfying $H'=Q'H$, where $Q=\sum_{i\le s}p_iz^i/i$. If $Q'\ne0$, the right-hand side has degree at least $\deg H>\deg H'$, which is impossible. Hence $Q=0$.
+\end{proof}
+
+We also use the standard fact about weighted complete intersections~\cite{Stanley1996}. Let $f_1,\dots,f_s$ be homogeneous elements of $T=K[u_1,\dots,u_s]$ whose only common zero over the algebraic closure of $K$ is the origin. Then they form a regular sequence, and the Hilbert series of $T/(f_1,\dots,f_s)$ is $\prod_i(1-z^{\wt f_i})/\prod_i(1-z^{\wt u_i})$. In particular its dimension is $\prod_i\wt(f_i)/\prod_i\wt(u_i)$.
+
+\begin{theorem}\label{thm:graphs}
+Let $d\ge1$ and let $N(d)$ be as in Theorem~\textup{\ref{thm:intro-graphs}}. Then $G_d(t)$ satisfies a linear differential equation of order at most $N(d)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Odd degree.} Let $d=2m+1$. The leading forms are $f_j=p_j$ for $m<j\le d$ and $f_j=-\varepsilon_jt\,h_{d-j}$ for $1\le j\le m$. Modulo $p_{m+1},\dots,p_d$ we have $h_{d-j}\equiv h_{d-j}|_{\le m}$, so
+\[
+W/J\cong\Q(t)[p_1,\dots,p_m]\big/\bigl(h_{m+1}|_{\le m},\dots,h_{2m}|_{\le m}\bigr).
+\]
+By Lemma~\ref{lem:newton} with $s=u=m$, applied over an algebraic closure of $\Q(t)$, the only common zero of these $m$ polynomials is the origin. So $\dim W/J=\frac{(m+1)(m+2)\cdots(2m)}{1\cdot2\cdots m}=\binom{2m}{m}$. Lemmas~\ref{lem:leading} and~\ref{lem:order-from-dim} with $V_1=V$ give the bound.
+
+\emph{Even degree.} Let $d=2m$. Now $f_j=p_j$ for $m<j\le d$, $f_j=-\varepsilon_jt\,h_{d-j}$ for $j<m$, and $f_m=p_m-\varepsilon_mt\,h_m$. As before,
+\[
+W/J\cong\Q(t)[p_1,\dots,p_m]\big/\bigl(p_m-\varepsilon_mt\,\bar h_m,\ \bar h_{m+1},\dots,\bar h_{2m-1}\bigr),\qquad \bar h_j=h_j|_{\le m}.
+\]
+Let $A$ be the ring defined by the same generators over $\Q[t]$ instead of $\Q(t)$, so that $W/J=A\otimes_{\Q[t]}\Q(t)$. Each graded piece $A_w$ is a finitely generated $\Q[t]$-module. Its rank is at most the number of generators of its localization at $(t)$, which by Nakayama's lemma equals $\dim_\Q A_w/tA_w$. So $\dim_{\Q(t)}(W/J)_w\le\dim_\Q(A/tA)_w$. Setting $t=0$ kills the $t$ in the first generator, so
+\[
+A/tA\cong\Q[p_1,\dots,p_{m-1}]\big/\bigl(h_{m+1}|_{\le m-1},\dots,h_{2m-1}|_{\le m-1}\bigr).
+\]
+By Lemma~\ref{lem:newton} with $s=m-1$ and $u=m$, this is a complete intersection, with Hilbert series
+\[
+H_m(z)=\frac{\prod_{j=m+1}^{2m-1}(1-z^j)}{\prod_{i=1}^{m-1}(1-z^i)}=\qbinom{2m-1}{m}_z,
+\]
+the Gaussian binomial coefficient.
+
+For even $d$ every term of $R_j(G)$ has weight congruent to $\wt(G)+j$ modulo $2$. Indeed $d-j\equiv j$, the constant $c_j$ vanishes unless $j$ is even, and $j\partial_j$ lowers the weight by $j$. Hence $\mathcal{R}$ is spanned by parity-homogeneous elements and $V=V_{\mathrm{even}}\oplus V_{\mathrm{odd}}$. Since $h_d$ has even weight, $D$ preserves $V_{\mathrm{even}}$, which contains the class of $1$. By the parity part of Lemma~\ref{lem:leading},
+\[
+\dim V_{\mathrm{even}}\le\sum_{w\ \mathrm{even}}\dim(A/tA)_w=\tfrac12\bigl(H_m(1)+H_m(-1)\bigr).
+\]
+Here $H_m(1)=\binom{2m-1}{m}$. To evaluate $H_m(-1)$, let $z\to-1$ factor by factor. The factors $1-z^j$ with $j$ odd tend to $2$, and there are as many of them in the numerator as in the denominator. The factors with $j=2u$ even vanish to first order, and $\lim(1-z^{2u})/(1-z^{2u'})=u/u'$. There are $\lfloor(m-1)/2\rfloor$ even exponents both upstairs and downstairs, so
+\[
+H_m(-1)=\frac{\prod_{u=\lfloor m/2\rfloor+1}^{m-1}u}{\lfloor (m-1)/2\rfloor!}=\binom{m-1}{\lfloor m/2\rfloor}.
+\]
+Lemma~\ref{lem:order-from-dim} with $V_1=V_{\mathrm{even}}$ finishes the proof.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+$d$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$\\
+\midrule
+$N(d)$ & $1$ & $2$ & $2$ & $6$ & $6$ & $20$ & $19$ & $70$ & $66$ & $252$ & $236$\\
+order in~\cite{CM2024} & $1$ & $2$ & $2$ & $6$ & $6$ & $20$ & & & & &\\
+rank in~\cite{Evnin2026} & & & $2$ & $6$ & $6$ & $20$ & $19$ & $70$ & $66$ & &\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The bound of Theorem~\ref{thm:graphs} and the orders computed in the literature.}
+\label{tab:graphs}
+\end{table}
+
+\begin{remark}
+Table~\ref{tab:graphs} compares $N(d)$ with the literature. For $d\le9$ we also computed $\dim V$ and $\dim V_{\mathrm{even}}$ directly, by linear algebra modulo a prime with $t$ specialized to a random value. In every case the bounds $\binom{2m}{m}$, $\binom{2m-1}{m}$ and $N(2m)$ are attained. For $d=4$ the full space has dimension $3$, which is the dimension found by Chyzak and Mishna~\cite{CM2024}, while the even part, and the order of the equation, is $2$. Evnin~\cite{Evnin2026} observed that odd-weight correlators vanish for even $d$, which is the same parity phenomenon in different language. For the first unknown cases the theorem predicts differential equations of order at most $252$ for $11$-regular and $236$ for $12$-regular graphs.
+\end{remark}
+
+\section{Slices of hypercubes}\label{sec:slices}
+
+Fix integers $k\ge2$ and $r\ge1$. A \emph{slice} of $[n]^k$ is a set $\{x\in[n]^k:x_i=v\}$ with $1\le i\le k$ and $v\in[n]$. Let $a_k^{(r)}(n)$ be the number of $S\subseteq[n]^k$ that meet every slice in exactly $r$ points. For $k=2$ these are the sequences A001499 ($r=2$) and A001501 ($r=3$) of the OEIS~\cite{OEIS}. Scalar-product methods for multipartite hypergraphs go back to Domocos~\cite{Domocos1996}; see also~\cite{Mishna2007}. We first give an explicit formula, from which P-recursiveness in $n$ for fixed $k$ and $r$ also follows by the closure properties of holonomic sequences~\cite{Zeilberger1990}.
+
+\begin{lemma}\label{lem:atoms}
+For $j\ge2$ let $\gamma_j=(-1)^{j-1}/j$, and let
+\[
+P_r(y_2,\dots,y_r)=\sum_{\mu}\ \prod_{j=2}^{r}\frac{y_j^{\mu_j}}{\mu_j!}\cdot\frac{1}{(r-|\mu|)!},\qquad |\mu|=\sum_j j\mu_j,
+\]
+the sum running over all $\mu=(\mu_2,\dots,\mu_r)\in\N^{r-1}$ with $|\mu|\le r$. Then
+\[
+a_k^{(r)}(n)=\sum_{\nu}\ \prod_{j=2}^r\frac{\gamma_j^{\nu_j}}{\nu_j!}\ \bigl(S_\nu!\bigr)^{k-1}\ \Phi_\nu(n)^k,
+\]
+where $\nu=(\nu_2,\dots,\nu_r)$ runs over $\N^{r-1}$, $S_\nu=rn-\sum_jj\nu_j$, and $\Phi_\nu(n)=\prod_j\nu_j!\,[y^\nu]\,P_r(y)^n$.
+\end{lemma}
+
+\begin{proof}
+Introduce variables $x_{i,v}$ for the slices and, for a cell $c\in[n]^k$, put $X_c=\prod_ix_{i,c_i}$. Then $a_k^{(r)}(n)$ is the coefficient of $\prod_{i,v}x_{i,v}^r$ in $\prod_c(1+X_c)$. We write $1+X=\exp(X)\exp\bigl(\sum_{j\ge2}\gamma_jX^j\bigr)$ and use $\sum_cX_c^j=\prod_{i=1}^k\pi_{i,j}$, where $\pi_{i,j}=\sum_vx_{i,v}^j$. This gives
+\[
+\prod_c(1+X_c)=\exp\Bigl(\prod_i\pi_{i,1}\Bigr)\exp\Bigl(\sum_{j\ge2}\gamma_j\prod_i\pi_{i,j}\Bigr)
+=\sum_{S,\nu}\frac{1}{S!}\prod_j\frac{\gamma_j^{\nu_j}}{\nu_j!}\ \prod_{i=1}^k\Bigl(\pi_{i,1}^S\prod_j\pi_{i,j}^{\nu_j}\Bigr).
+\]
+The coefficient of $\prod_vx_{i,v}^r$ in the $i$-th factor does not depend on $i$. It is nonzero only if $S=S_\nu$, and then it equals $S!\prod_j\nu_j!\,[y^\nu]P_r(y)^n$. This follows from
+\[
+\sum_{S,\nu}\frac{\pi_{i,1}^S}{S!}\prod_j\frac{(y_j\pi_{i,j})^{\nu_j}}{\nu_j!}=\prod_v\exp\Bigl(x_{i,v}+\sum_jy_jx_{i,v}^j\Bigr)
+\]
+and $[x^r]\exp(x+\sum_jy_jx^j)=P_r(y)$. Collecting the factors gives the formula.
+\end{proof}
+
+One may think of $\nu_j$ as the number of \emph{atoms} of mass $j$. Atoms are placed independently in each direction, several may share a slice as long as the total mass in the slice is at most $r$, and $\Phi_\nu(n)$ counts these placements in one direction with the weight $1/(r-\text{mass})!$ for each slice. The remaining $S_\nu$ points are then distributed freely. For $r=2$ we have $P_2=\frac12+y_2$, and for $r=3$ we have $P_3=\frac16+y_2+y_3$. This gives the following formulas, which we checked against brute-force enumeration for small $k$ and $n$:
+\begin{align}
+a_k^{(2)}(n)&=\sum_{j=0}^{n}(-1)^j\binom nj^k\frac{(j!)^{k-1}\bigl((2n-2j)!\bigr)^{k-1}}{2^{j}\,2^{k(n-j)}},\label{eq:r2}\\
+a_k^{(3)}(n)&=n!^k\sum_{a+b+c=n}\frac{(-1)^b\,\bigl((3a+b)!\bigr)^{k-1}}{a!^k\,6^{ak}\,2^b\,b!\,3^c\,c!}.\label{eq:r3}
+\end{align}
+For $k=2$ a formula of the same type, due to S.~Gao, is recorded in A001501.
+
+\begin{proposition}\label{prop:r2}
+Let $A_n=a_k^{(2)}(n)/n!^k$. Then
+\begin{equation}\label{eq:r2-long}
+\frac{\bigl((2n)!\bigr)^{k-1}}{2^{nk}}=\sum_{j=0}^{n}\binom nj^k\frac{(j!)^{k-1}}{2^j}\,a_k^{(2)}(n-j),
+\end{equation}
+and the series $A(x)=\sum_nA_nx^n$ satisfies $2\theta A=x\bigl[(2\theta+1+x)^{k-1}-1\bigr]A$, where $\theta=x\frac{d}{dx}$. In particular $a_k^{(2)}(n)$ satisfies a recurrence of order at most $k$.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:r2-long} has a direct combinatorial proof. Consider sequences of $2n$ points of $[n]^k$ in which every slice contains exactly two of the points, counted with multiplicity. In each direction the coordinates form a word in which every value occurs twice, so there are $((2n)!/2^n)^k$ such sequences. The underlying multiset consists of $j$ doubled points, whose coordinates are distinct in every direction, and a set counted by $a_k^{(2)}(n-j)$ in the complementary subcube. There are $\binom nj^k(j!)^{k-1}$ ways to choose the doubled points, and each multiset with $j$ doubled points comes from $(2n)!/2^j$ sequences. Dividing by $(2n)!$ gives~\eqref{eq:r2-long}. Dividing by $n!^k$, \eqref{eq:r2-long} reads $U(x)=e^{x/2}A(x)$ with $U_n=((2n)!)^{k-1}/(2^{nk}n!^k)$. Now $2nU_n=(2n-1)^{k-1}U_{n-1}$, that is $2\theta U=x(2\theta+1)^{k-1}U$. Conjugating by $e^{x/2}$, which turns $\theta$ into $\theta+x/2$, gives the stated equation. Extracting the coefficient of $x^n$ gives a recurrence expressing $2nA_n$ in terms of $A_{n-1},\dots,A_{n-k}$.
+\end{proof}
+
+\begin{example}
+For $k=3$ the proposition gives
+\[
+2n\,A_n=4n(n-1)A_{n-1}+4(n-1)A_{n-2}+A_{n-3},
+\]
+and $a_3^{(2)}(n)=1,0,8,900,366336,378028800,\dots$ for $n=0,1,2,\dots$. Thus~\eqref{eq:r2-long}, which involves all earlier terms, is equivalent to a recurrence of order $3$. This is exactly the phenomenon described in the introduction.
+\end{example}
+
+For $r=3$ the passage from the long to the short recurrence is less obvious.
+
+\begin{theorem}\label{thm:r3}
+For every $k\ge2$, the sequence $a_k^{(3)}(n)$ satisfies a recurrence of order at most $k^2$.
+\end{theorem}
+
+\begin{proof}
+Let $\tau(a,b,c)$ be the summand of~\eqref{eq:r3} without the factor $n!^k$, so that $A_n=a_k^{(3)}(n)/n!^k=\sum_{a+b+c=n}\tau(a,b,c)$. Let $m=3a+b$. For $Q\in\Q[n][a,b]$ and an integer $N\ge0$ put $\Sigma_N[Q]=\sum_{a+b+c=N}Q(N,a,b)\,\tau(a,b,c)$; we write $c=n-a-b$, so that $c$ takes its usual value in $\Sigma_N$. The ratios
+\[
+\frac{\tau(a,b,c-1)}{\tau(a,b,c)}=3c,\qquad
+\frac{\tau(a,b-1,c)}{\tau(a,b,c)}=-\frac{2b}{m^{k-1}},\qquad
+\frac{\tau(a-1,b,c)}{\tau(a,b,c)}=\frac{6^ka^k}{\bigl(m(m-1)(m-2)\bigr)^{k-1}}
+\]
+show, by reindexing, that for $Q\in\Q[a,b]$ and $N\ge1$ the sum $\Sigma_{N-1}[Q]$ equals each of
+\[
+\Sigma_N\bigl[3c\,Q(a,b)\bigr],\qquad \Sigma_N\Bigl[-\frac{2b\,Q(a,b-1)}{m^{k-1}}\Bigr],\qquad \Sigma_N\Bigl[\frac{6^ka^k\,Q(a-1,b)}{(m(m-1)(m-2))^{k-1}}\Bigr].
+\]
+Terms with a vanishing factor $b$ or $a$ are read as zero. The first identity also holds for $Q\in\Q[n][a,b]$ in the form $\Sigma_{N-1}[Q]=\Sigma_N[3c\,Q(n-1,a,b)]$. Equating the first two expressions with $Q=(m+1)^{k-1}G$, where $G\in\Q[a,b]$, gives $\Sigma_N[R_1(G)]=0$, where
+\[
+R_1(G)=3c\,(m+1)^{k-1}G(a,b)+2b\,G(a,b-1).
+\]
+Equating the second and third with $Q=((m+1)(m+2))^{k-1}G$ gives $\Sigma_N[2b(m+1)^{k-1}G(a,b-1)+6^ka^kG(a-1,b)/m^{k-1}]=0$. Write
+\[
+6^ka^k=2^k(3a)^k=2^k\bigl(m^k-b\,E(a,b)\bigr),\qquad E(a,b)=\sum_{i=0}^{k-1}m^i(3a)^{k-1-i}.
+\]
+The term $2^kbE(a,b)G(a-1,b)/m^{k-1}$ is $2^{k-1}$ times the second expression above applied to $Q(a,b)=E(a,b+1)G(a-1,b+1)$, up to sign. Replacing it by the first expression gives $\Sigma_N[R_2(G)]=0$ with
+\[
+R_2(G)=2b\,(m+1)^{k-1}G(a,b-1)+2^km\,G(a-1,b)+3\cdot2^{k-1}c\,E(a,b+1)\,G(a-1,b+1).
+\]
+Both identities hold for every $G\in\Q[a,b]$ and every $N\ge0$, and since $R_1$ and $R_2$ commute with multiplication by polynomials in $n$, also for every $G\in\Q[n][a,b]$. We also checked them in exact arithmetic for random $G$ and small $N$.
+
+Let $K=\Q(n)$ and let $\mathcal{R}\subseteq K[a,b]$ be the $K$-span of all $R_1(G)$ and $R_2(G)$, and grade $K[a,b]$ by total degree. Since $c=n-a-b$ has top part $-(a+b)$ and $k\ge2$, the hypothesis of Lemma~\ref{lem:leading} holds with
+\[
+f_1=-3(a+b)\,m^{k-1},\qquad f_2=2b\,m^{k-1}-3\cdot2^{k-1}(a+b)\,E(a,b),
+\]
+both homogeneous of degree $k$. They have no common zero other than the origin. On the line $a+b=0$ we have $m=2a$ and $f_2=-2^ka^k$. On the line $m=0$ we have $b=-3a$, $E=(3a)^{k-1}$ and $f_2=6^ka^k$. Hence $\dim K[a,b]/(f_1,f_2)=k^2$ and $\dim K[a,b]/\mathcal{R}\le k^2$.
+
+Finally, iterating the first identity in its general form gives $A_{N-j}=\Sigma_N[P_j]$ with $P_j=3^jc(c-1)\cdots(c-j+1)$, for all $j,N\ge0$, where $A_i=0$ for $i<0$. The $k^2+1$ classes of $P_0,\dots,P_{k^2}$ in $K[a,b]/\mathcal{R}$ are linearly dependent over $K$. After clearing denominators we get polynomials $\lambda_j(n)$, not all zero, and polynomials $G_i,H_i\in\Q[n][a,b]$ with $\sum_j\lambda_j(n)P_j=\sum_iR_1(G_i)+R_2(H_i)$ identically. Applying $\Sigma_N$ gives $\sum_j\lambda_j(N)A_{N-j}=0$ for all $N\ge0$.
+\end{proof}
+
+\begin{remark}\label{rem:r3-minimal}
+Guessing recurrences from several hundred terms, computed modulo a prime, suggests that the bounds of Proposition~\ref{prop:r2} and Theorem~\ref{thm:r3} are sharp. For $r=2$ the minimal order is $k$ for $k=2,3,4,5$. For $r=3$ the minimal order is $4$ for $k=2$, in agreement with the recurrence of order $4$ found by V.~Kotesovec for A001501~\cite{OEIS}. It is $9$, $16$ and $25$ for $k=3$, $4$ and $5$. So the short recurrence for $r=3$ apparently has order exactly $k^2$. We do not have a proof of these lower bounds.
+\end{remark}
+
+\section{Four points per slice}\label{sec:r4}
+
+For $r=4$ we have $P_4=\frac1{24}+\frac{y_2}{2}+\frac{y_2^2}{2}+y_3+y_4$, and Lemma~\ref{lem:atoms} gives
+\[
+a_k^{(4)}(n)=\sum_{\nu_2,\nu_3,\nu_4}\frac{(-1/2)^{\nu_2}(1/3)^{\nu_3}(-1/4)^{\nu_4}}{\nu_2!\,\nu_3!\,\nu_4!}\,\bigl((4n-2\nu_2-3\nu_3-4\nu_4)!\bigr)^{k-1}\,\Phi_\nu(n)^k,
+\]
+with
+\[
+\Phi_\nu(n)=n!\,\nu_2!\sum\frac{1}{\alpha!\,\beta!\,\delta!\;24^{\alpha}\,2^{\beta}\,2^{\delta}},
+\]
+where the sum runs over $\alpha+\beta+\delta=n-\nu_3-\nu_4$ and $\beta+2\delta=\nu_2$. Here $\alpha$, $\beta$ and $\delta$ count the slices in one direction that contain no atom of mass $2$, one such atom and two such atoms. The new feature is that two atoms of mass $2$ may share a slice. Then $\Phi_\nu$ is itself a sum, and the summand of $a_k^{(4)}(n)$ involves its $k$-th power. Brute-force enumeration confirms the formula for small cases; for example $a_3^{(4)}(3)=20619$.
+
+We computed the minimal order of a recurrence for $a_k^{(4)}(n)$ in two ways.
+
+\emph{Guessing from terms.} Using up to $5000$ terms modulo primes near $2^{21}$ and $2^{22}$, we determined the dimension of the space of recurrences of order $R$ and degree $D$ for several pairs $(R,D)$. For $k=2$ a recurrence of order $9$ exists, and none of order $8$ exists with degree at most $74$. For $k=3$ the recurrences of order $R$ appear at a rate of $R-40$ new ones per unit increase of the degree, for $R=45$ and $R=50$ and with two different primes. This is the behaviour of the left multiples of a minimal operator of order $41$.
+
+\emph{Bounding the relation module.} As in the proof of Theorem~\ref{thm:r3}, we derived shift relations between neighbouring summation points. The inner sum $\Phi_\nu$ satisfies first-order relations in a two-dimensional space, so its $k$-th power lives in a space of dimension $k+1$. We wrote all relations between the summation types, including the boundary contributions from faces where a summation variable vanishes. We then computed the dimension of the quotient space modulo a prime, with $n$ specialized to a random residue. We checked all relations numerically against the actual sums for $k=2,3,4$. The quotient dimensions are
+\[
+9,\ 41,\ 127,\ 309,\ 641\qquad(k=2,3,4,5,6).
+\]
+For $k\le5$ the class corresponding to $A_n$ generates the whole quotient under the shift $n\mapsto n-1$. For $k=6$ we did not complete this last check.
+
+\begin{conjecture}\label{conj:r4}
+For every $k\ge2$, the minimal order of a recurrence for $a_k^{(4)}(n)$ is
+\[
+k^3+\tfrac12(k-1)^2(k^2-2).
+\]
+\end{conjecture}
+
+\begin{remark}
+Five values determine a quartic polynomial, so the agreement for $k\le6$ is not evidence by itself. The conjecture was first suggested by a heuristic count of critical points. The critical equations of the summand split according to which of two roots of a quadratic equation is chosen in each direction. Let $\ell$ be the number of directions where the second root is chosen. Then the number of critical points is $(k-1)k(k+1)$ for $\ell\in\{0,k\}$ and $(k-1)(k^2-2)$ for $0<\ell<k$; we computed these counts for all $\ell$ when $k\le5$, and for $\ell\in\{0,1,3\}$ when $k=6$. The conjectured order is $k$, coming from the boundary, plus half the sum of these counts over $\ell=0,\dots,k$. The factor $\frac12$ reflects the fact that relabelling the two roots in every direction gives the same point. Calibrated on $k=2,3$, this rule predicted the values $127$, $309$ and $641$ before the module computation was done. We do not attempt to justify this heuristic here.
+\end{remark}
+
+\section{Concluding remarks}\label{sec:final}
+
+The results of this paper suggest that the length of the ``simple'' recurrence is not an accident of computation but a count. For $r=3$ and for regular graphs we could make the count rigorous as an upper bound, with elementary tools. Several questions remain.
+
+\emph{Lower bounds.} We have proved only upper bounds. The orders computed in the literature equal $N(d)$ for $d\le10$, and the minimal orders we guessed equal $k$, respectively $k^2$, in all cases of Section~\ref{sec:slices} that we computed. Proving that these orders are minimal seems to require different tools, such as the local exponents of the minimal operator or its irreducibility.
+
+\begin{conjecture}
+The minimal order of a linear differential equation for $G_d(t)$ is $N(d)$ for every $d\ge1$.
+\end{conjecture}
+
+\emph{The case $r=4$ and beyond.} The proof of Theorem~\ref{thm:r3} uses only two families of relations. For $r=4$ the number of generating relations grows with $k$, and the direct approach becomes unwieldy. A conceptual route would identify the quotient spaces with twisted cohomology and apply the dimension formula of Loeser and Sabbah~\cite{LS1991}, as is done for Feynman integrals~\cite{BBKP2019}. The difficulty is that our sums are far from generic: they have integer parameters, boundary contributions and symmetries, and all of these change the count.
+
+\emph{Back to the strategy.} The point of departure was the idea that a hard enumeration can be solved by proving a long recurrence and then showing that it is equivalent to a short one. The examples above show that the short recurrence always exists in these families, but also that its length can grow quickly with the parameters, for example as $\binom{2m}{m}$ for $(2m+1)$-regular graphs. Knowing this length in advance tells one how much data is needed to guess the recurrence and how large the certificate of a proof must be. We hope that formulas of this kind will be useful for other families as well.
+
+\section*{Data availability}
+All programs used in this paper are available at \url{https://github.com/mirzavaziri/regular-recurrences} and archived at Zenodo, \url{https://doi.org/10.5281/zenodo.XXXXXXX}. They include the brute-force checks of Lemma~\ref{lem:atoms}, the verification of the relations in the proof of Theorem~\ref{thm:r3}, the dimension computations for Section~\ref{sec:graphs}, the recurrence guessing and the relation-module computations of Section~\ref{sec:r4}, and the critical-point count.
+
+\section*{Use of AI tools}
+The authors used an AI assistant (Claude, Anthropic) for computations, literature search and drafting. The authors checked the results and take full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{BBKP2019}
+T. Bitoun, C. Bogner, R. P. Klausen and E. Panzer, Feynman integral relations from parametric annihilators, \emph{Lett. Math. Phys.} \textbf{109} (2019), 497--564.
+
+\bibitem{CM2024}
+F. Chyzak and M. Mishna, Differential equations satisfied by generating functions of 5-, 6-, and 7-regular labelled graphs: a reduction-based approach, preprint, arXiv:2406.04753 (2024).
+
+\bibitem{CMS2005}
+F. Chyzak, M. Mishna and B. Salvy, Effective scalar products of D-finite symmetric functions, \emph{J. Combin. Theory Ser. A} \textbf{112} (2005), 1--43.
+
+\bibitem{Domocos1996}
+V. Domocos, Minimal coverings of uniform hypergraphs and P-recursiveness, \emph{Discrete Math.} \textbf{159} (1996), 265--271.
+
+\bibitem{Evnin2026}
+O. Evnin, Schwinger--Dyson recursion, Gr\"obner elimination and graph combinatorics, preprint, arXiv:2611.34114 (2026).
+
+\bibitem{Gessel1990}
+I. M. Gessel, Symmetric functions and P-recursiveness, \emph{J. Combin. Theory Ser. A} \textbf{53} (1990), 257--285.
+
+\bibitem{IMM2025}
+M. Isaev, T. Makai and B. D. McKay, Enumeration of regular multipartite hypergraphs, preprint, arXiv:2502.08046 (2025).
+
+\bibitem{LP2013}
+R. N. Lee and A. A. Pomeransky, Critical points and number of master integrals, \emph{J. High Energy Phys.} \textbf{2013}, no.~11, 165.
+
+\bibitem{LS1991}
+F. Loeser and C. Sabbah, \'Equations aux diff\'erences finies et d\'eterminants d'int\'egrales de fonctions multiformes, \emph{Comment. Math. Helv.} \textbf{66} (1991), 458--503.
+
+\bibitem{Macdonald}
+I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, 1995.
+
+\bibitem{Mishna2007}
+M. Mishna, Automatic enumeration of regular objects, \emph{J. Integer Seq.} \textbf{10} (2007), Article 07.5.5.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}, sequences A001499 and A001501.
+
+\bibitem{Stanley1996}
+R. P. Stanley, \emph{Combinatorics and Commutative Algebra}, 2nd ed., Birkh\"auser, 1996.
+
+\bibitem{Zeilberger1990}
+D. Zeilberger, A holonomic systems approach to special functions identities, \emph{J. Comput. Appl. Math.} \textbf{32} (1990), 321--368.
+
+\end{thebibliography}
+
+\end{document}

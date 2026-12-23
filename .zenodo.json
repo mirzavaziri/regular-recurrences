@@ -1,0 +1,10 @@
+{
+  "title": "regular-recurrences: code for 'How simple is the simple recurrence? Regular graphs and regular multipartite hypergraphs'",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Mirzavaziri, Madjid", "affiliation": "Ferdowsi University of Mashhad"},
+    {"name": "Yaqubi, Daniel", "affiliation": "University of Torbat-e Jam"}
+  ],
+  "keywords": ["regular graphs", "P-recursive sequences", "D-finite", "binary contingency tables", "recurrence order"]
+}
